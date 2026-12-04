@@ -1,0 +1,24 @@
+architectury {
+	platformSetupLoomIde()
+	fabric()
+}
+
+dependencies {
+	implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+	implementation project(':common')
+}
+
+processResources {
+	from project(':common').sourceSets.main.resources
+	filteringCharset = 'UTF-8'
+	inputs.property 'version', project.version
+	inputs.property 'loader_version', rootProject.fabric_loader_version
+	filesMatching('fabric.mod.json') {
+		expand version: inputs.properties.version, loader_version: inputs.properties.loader_version
+	}
+}
+
+jar {
+	from project(':common').sourceSets.main.output.classesDirs
+}

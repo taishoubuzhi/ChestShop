@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "cn.chestshop.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ShopTitleScaleMixin",
+    "EditBoxThemeMixin",
+    "MinecraftImeMixin",
+    "AbstractButtonThemeMixin",
+    "AbstractWidgetFocusMixin",
+    "ScreenFocusMixin",
+    "AbstractContainerEventHandlerFocusMixin",
+    "CommandSuggestionsMixin",
+    "CommandSuggestionsListMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
