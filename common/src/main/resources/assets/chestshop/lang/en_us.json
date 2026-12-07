@@ -127,6 +127,8 @@
   "screen.chestshop.shop_open_item_unbreakable_off": "Unbreakable: OFF",
   "screen.chestshop.shop_open_item_unbreakable_on": "Unbreakable: ON",
   "screen.chestshop.shop_open_item_use_held": "Use held item",
+  "screen.chestshop.shop_open_item_usable_off": "Use/Place: NO",
+  "screen.chestshop.shop_open_item_usable_on": "Use/Place: YES",
   "screen.chestshop.shop_opt_cmd_hint": "Command when cycled here, optional",
   "screen.chestshop.shop_opt_label_hint": "Option name",
   "screen.chestshop.shop_page_add": "Add a page after this one",

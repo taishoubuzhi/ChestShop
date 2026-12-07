@@ -21,8 +21,34 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ArmorStandItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BoneMealItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.BundleItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.EnderEyeItem;
+import net.minecraft.world.item.FireworkRocketItem;
+import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.InstrumentItem;
+import net.minecraft.world.item.LeadItem;
+import net.minecraft.world.item.MinecartItem;
+import net.minecraft.world.item.NameTagItem;
+import net.minecraft.world.item.ProjectileItem;
+import net.minecraft.world.item.ShearsItem;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.SpyglassItem;
+import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.WrittenBookItem;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.ItemLore;
@@ -124,6 +150,24 @@ public final class ShopCompat {
 		return copy;
 	}
 
+	public static boolean canPlaceOrUse(ItemStack stack) {
+		if (stack == null || stack.isEmpty()) return false;
+		Item item = stack.getItem();
+		if (item instanceof BlockItem || item instanceof ProjectileItem || item instanceof BucketItem
+			|| item instanceof SpawnEggItem || item instanceof BoatItem || item instanceof MinecartItem
+			|| item instanceof ArmorStandItem || item instanceof NameTagItem || item instanceof LeadItem
+			|| item instanceof BoneMealItem || item instanceof ShearsItem || item instanceof FlintAndSteelItem
+			|| item instanceof HoeItem || item instanceof ShovelItem || item instanceof AxeItem
+			|| item instanceof BowItem || item instanceof CrossbowItem || item instanceof TridentItem
+			|| item instanceof ShieldItem || item instanceof SpyglassItem || item instanceof EnderEyeItem
+			|| item instanceof WrittenBookItem || item instanceof FireworkRocketItem
+			|| item instanceof InstrumentItem || item instanceof BundleItem) {
+			return true;
+		}
+		return stack.has(DataComponents.FOOD) || stack.has(DataComponents.CONSUMABLE)
+			|| stack.has(DataComponents.EQUIPPABLE) || stack.has(DataComponents.USE_REMAINDER);
+	}
+
 	public static ItemStack filler() {
 		ItemStack stack = new ItemStack(Items.STAINED_GLASS_PANE.gray());
 		stack.set(DataComponents.CUSTOM_NAME, Component.literal(" "));
@@ -199,6 +243,7 @@ public final class ShopCompat {
 			mark.putString("open", shop.id);
 			mark.putBoolean("big", shop.large());
 			mark.putInt("rows", shop.size() / 9);
+			mark.putBoolean("use", shop.openItemUsable);
 			tag.put("chestshop_open", mark);
 		});
 		return stack;

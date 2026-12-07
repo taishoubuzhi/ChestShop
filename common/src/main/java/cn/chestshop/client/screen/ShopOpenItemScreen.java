@@ -11,6 +11,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public class ShopOpenItemScreen extends Screen {
 	private static final int PAD = 12;
@@ -22,6 +23,7 @@ public class ShopOpenItemScreen extends Screen {
 	private Button heldBtn;
 	private Button glintBtn;
 	private Button unbreakableBtn;
+	private Button actionBtn;
 	private Button giveBtn;
 	private Button backBtn;
 	private int leftPos;
@@ -77,6 +79,8 @@ public class ShopOpenItemScreen extends Screen {
 			.bounds(leftX, contentY + 80, leftW, 18).build());
 		unbreakableBtn = addRenderableWidget(Button.builder(Component.empty(), b -> toggleUnbreakable())
 			.bounds(leftX, contentY + 102, leftW, 18).build());
+		actionBtn = addRenderableWidget(Button.builder(Component.empty(), b -> toggleAction())
+			.bounds(leftX, contentY + 124, leftW, 18).build());
 
 		int footerY = topPos + panelH - 32;
 		int backW = 80;
@@ -96,6 +100,7 @@ public class ShopOpenItemScreen extends Screen {
 		ItemStack held = player.getMainHandItem();
 		shop.openItem = held.isEmpty() ? ItemStack.EMPTY : held.copyWithCount(1);
 		status = Component.translatable("screen.chestshop.shop_open_item_held_set");
+		refreshLabels();
 	}
 
 	private void toggleGlint() {
@@ -108,6 +113,15 @@ public class ShopOpenItemScreen extends Screen {
 		refreshLabels();
 	}
 
+	private void toggleAction() {
+		shop.openItemUsable = !shop.openItemUsable;
+		refreshLabels();
+	}
+
+	private ItemStack previewStack() {
+		return shop.openItem.isEmpty() ? new ItemStack(Items.CHEST) : shop.openItem;
+	}
+
 	private void refreshLabels() {
 		if (glintBtn != null) {
 			glintBtn.setMessage(Component.translatable("screen.chestshop."
@@ -116,6 +130,14 @@ public class ShopOpenItemScreen extends Screen {
 		if (unbreakableBtn != null) {
 			unbreakableBtn.setMessage(Component.translatable("screen.chestshop."
 				+ (shop.openItemUnbreakable ? "shop_open_item_unbreakable_on" : "shop_open_item_unbreakable_off")));
+		}
+		boolean canAct = ShopCompat.canPlaceOrUse(previewStack());
+		if (!canAct) shop.openItemUsable = false;
+		if (actionBtn != null) {
+			actionBtn.visible = canAct;
+			actionBtn.active = canAct;
+			actionBtn.setMessage(Component.translatable("screen.chestshop."
+				+ (shop.openItemUsable ? "shop_open_item_usable_on" : "shop_open_item_usable_off")));
 		}
 	}
 

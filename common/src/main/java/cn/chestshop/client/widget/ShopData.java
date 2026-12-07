@@ -109,6 +109,7 @@ public final class ShopData {
 	public boolean openItemLoreSet;
 	public boolean openItemGlint;
 	public boolean openItemUnbreakable;
+	public boolean openItemUsable;
 	public String guiPack = "";
 	public String guiFont = "";
 	public boolean lockHidden = true;
@@ -196,7 +197,8 @@ public final class ShopData {
 		}
 		return title.isEmpty() && id.isEmpty() && guiFont.isEmpty() && hiddenMask == 0L && draftGuiPixels == null
 			&& !openItemEnabled && openItem.isEmpty()
-			&& !openItemNameSet && !openItemLoreSet && !openItemGlint && !openItemUnbreakable;
+			&& !openItemNameSet && !openItemLoreSet && !openItemGlint && !openItemUnbreakable
+			&& !openItemUsable;
 	}
 
 	public boolean isHidden(int slot) {
@@ -265,8 +267,9 @@ public final class ShopData {
 		root.addProperty("sound", sound);
 		root.addProperty("strict", strict);
 		if (openItemEnabled || !openItem.isEmpty() || !openItemName.isEmpty() || !openItemLore.isEmpty()
-			|| openItemGlint || openItemUnbreakable) {
+			|| openItemGlint || openItemUnbreakable || openItemUsable) {
 			root.addProperty("openItemEnabled", openItemEnabled);
+			if (openItemUsable) root.addProperty("openItemUsable", true);
 			if (!openItem.isEmpty()) root.addProperty("openItem", ShopCompat.stackSnbt(openItem));
 			if (openItemNameSet) {
 				root.addProperty("openItemNameSet", true);
@@ -364,6 +367,7 @@ public final class ShopData {
 			shop.openItemLore = str(root, "openItemLore");
 			shop.openItemGlint = flag(root, "openItemGlint", false);
 			shop.openItemUnbreakable = flag(root, "openItemUnbreakable", false);
+			shop.openItemUsable = flag(root, "openItemUsable", false);
 			shop.guiPack = str(root, "guiPack");
 			shop.guiFont = str(root, "guiFont");
 			shop.lockHidden = flag(root, "lockHidden", true);

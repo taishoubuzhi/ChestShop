@@ -16,6 +16,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.phys.BlockHitResult;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -25,19 +26,27 @@ public final class ShopItemOpener {
 	private ShopItemOpener() {
 	}
 
-	public static InteractionResult tryOpen(Player player, InteractionHand hand) {
+	public static InteractionResult onUseItem(Player player, InteractionHand hand) {
+		return handle(player, hand);
+	}
+
+	public static InteractionResult onUseBlock(Player player, InteractionHand hand, BlockHitResult hit) {
+		return handle(player, hand);
+	}
+
+	private static InteractionResult handle(Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
-		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-		if (data == null) return InteractionResult.PASS;
-		CompoundTag root = data.copyTag();
-		CompoundTag mark = root.getCompound("chestshop_open").orElse(null);
+		CompoundTag mark = openMark(stack);
 		if (mark == null) return InteractionResult.PASS;
-		String id = mark.getString("open").orElse("");
-		if (!id.matches("[a-z0-9_]{1,24}")) return InteractionResult.PASS;
+		boolean allow = mark.getBoolean("use").orElse(false) && ShopCompat.canPlaceOrUse(stack);
+		// 允许放置/使用且未潜行时，交给原版处理。
+		if (allow && !player.isSecondaryUseActive()) return InteractionResult.PASS;
 		if (!(player.level() instanceof ServerLevel level) || !(player instanceof ServerPlayer sp)) {
-			// 客户端只负责阻止方块物品被放置，真正的菜单在服务端打开。
+			// 客户端只负责阻止原版动作，真正的菜单在服务端打开。
 			return InteractionResult.SUCCESS;
 		}
+		String id = mark.getString("open").orElse("");
+		if (!id.matches("[a-z0-9_]{1,24}")) return InteractionResult.PASS;
 		ShopData shop = load(level, id);
 		if (shop == null) {
 			sp.sendSystemMessage(Component.translatable("screen.chestshop.shop_open_item_no_datapack"));
@@ -49,6 +58,12 @@ public final class ShopItemOpener {
 			(containerId, inventory, p) -> new VirtualShopMenu(containerId, inventory, shop, sp),
 			title));
 		return InteractionResult.SUCCESS;
+	}
+
+	private static CompoundTag openMark(ItemStack stack) {
+		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+		if (data == null) return null;
+		return data.copyTag().getCompound("chestshop_open").orElse(null);
 	}
 
 	private static ShopData load(ServerLevel level, String id) {

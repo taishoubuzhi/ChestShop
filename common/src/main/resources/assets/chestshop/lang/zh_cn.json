@@ -127,6 +127,8 @@
   "screen.chestshop.shop_open_item_unbreakable_off": "不可破坏：关",
   "screen.chestshop.shop_open_item_unbreakable_on": "不可破坏：开",
   "screen.chestshop.shop_open_item_use_held": "使用手持物品",
+  "screen.chestshop.shop_open_item_usable_off": "可放置/使用：否",
+  "screen.chestshop.shop_open_item_usable_on": "可放置/使用：是",
   "screen.chestshop.shop_opt_cmd_hint": "切换到该项时执行的指令，可留空",
   "screen.chestshop.shop_opt_label_hint": "选项名称",
   "screen.chestshop.shop_page_add": "在这一页后面加一页",
